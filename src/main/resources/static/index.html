@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JWT Demo - Login/Register</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="container">
+    <h1>JWT Demo</h1>
+    <p class="subtitle">Register and login without any frontend dependency.</p>
+
+    <section class="card">
+      <h2>Register</h2>
+      <form id="registerForm">
+        <label for="regName">Name</label>
+        <input id="regName" name="name" type="text" required>
+
+        <label for="regUsername">Username</label>
+        <input id="regUsername" name="username" type="text" required>
+
+        <label for="regPassword">Password (min 6 chars)</label>
+        <input id="regPassword" name="password" type="password" minlength="6" required>
+
+        <button type="submit">Register</button>
+      </form>
+      <p id="registerResult" class="result"></p>
+    </section>
+
+    <section class="card">
+      <h2>Login</h2>
+      <form id="loginForm">
+        <label for="loginUsername">Username</label>
+        <input id="loginUsername" name="username" type="text" required>
+
+        <label for="loginPassword">Password</label>
+        <input id="loginPassword" name="password" type="password" required>
+
+        <button type="submit">Login</button>
+      </form>
+      <p id="loginResult" class="result"></p>
+    </section>
+
+    <section class="card">
+      <h2>Token Output</h2>
+      <textarea id="tokenOutput" readonly placeholder="JWT token and response will appear here..."></textarea>
+    </section>
+  </main>
+
+  <script src="/app.js"></script>
+</body>
+</html>
