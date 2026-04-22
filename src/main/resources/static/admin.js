@@ -2,6 +2,29 @@
 
 const API_BASE_URL = 'http://localhost:8080';
 
+// ─── Product Image Helpers ───────────────────────────────────────────────────
+// Common words that don't help with image search
+const STOP_WORDS = new Set([
+  'a','an','the','of','in','on','with','for','and','or','by','to',
+  'is','it','its','this','that','as','at','be','my','our','your',
+  'new','best','good','great','top','super','ultra','pro','max',
+  'item','product','pack','set','lot','piece','unit','box','kit'
+]);
+
+function bestKeyword(name) {
+  const words = (name || 'product')
+    .replace(/[^a-zA-Z0-9 ]/g, ' ')
+    .toLowerCase().trim().split(/\s+/);
+  return words.find(w => w.length > 3 && !STOP_WORDS.has(w)) || words[0] || 'product';
+}
+
+// Use backend photoUrl if set; otherwise loremflickr keyword photo (free, no key)
+function getProductImage(productId, productName, photoUrl) {
+  if (photoUrl && photoUrl.trim() !== '') return photoUrl;
+  const kw = bestKeyword(productName);
+  return `https://loremflickr.com/320/200/${kw}?lock=${productId}`;
+}
+
 // DOM Elements
 const navLinks = document.querySelectorAll('.nav-link');
 const sections = document.querySelectorAll('.section');
@@ -131,13 +154,21 @@ function renderProducts(products) {
   }
 
   productsContainer.innerHTML = products.map(product => `
-    <div class="product-card">
+    <div class="product-card admin-product-card">
+      <div class="admin-product-img-wrap">
+        <img
+          src="${getProductImage(product.id, product.name, product.photoUrl)}"
+          alt="${escapeHtml(product.name)}"
+          class="admin-product-img"
+          onerror="this.onerror=null; this.src='https://picsum.photos/seed/${product.id}/320/200'"
+        >
+        <span class="admin-product-id-badge">ID: ${product.id}</span>
+      </div>
       <div class="product-info">
         <h4>${escapeHtml(product.name)}</h4>
         <p>${escapeHtml(product.description)}</p>
-        <p><strong>Product ID:</strong> ${product.id}</p>
-        <p><strong>Quantity:</strong> ${product.quantity}</p>
-        <p class="product-price">₹${parseFloat(product.price).toFixed(2)}</p>
+        <p><strong>Quantity:</strong> ${product.quantity} units</p>
+        <p class="product-price">&#8377;${parseFloat(product.price).toFixed(2)}</p>
       </div>
       <div class="product-actions">
         <button class="edit-btn" onclick="editProduct(${product.id})">Edit</button>
