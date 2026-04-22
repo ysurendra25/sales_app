@@ -41,7 +41,7 @@ public class AuthService {
                 request.name(),
                 request.username(),
                 passwordEncoder.encode(request.password()),
-                "USER");
+                request.isAdmin() ? "ADMIN" : "USER");
 
         userRepository.save(user);
         return "User registered successfully";
